@@ -1,0 +1,84 @@
+{
+  "snapshot_meta": {
+    "chain": "Base (chainId 8453)",
+    "captured_utc": "2026-08-16",
+    "sources": [
+      "Base RPC https://mainnet.base.org",
+      "Blockscout base.blockscout.com",
+      "cross-checked base.llamarpc.com / publicnode"
+    ]
+  },
+  "target_vesting": {
+    "address": "0x1453c790c2Ee32E9D852078428ba9065103472F2",
+    "verified": true,
+    "explorer": "Blockscout (verified 2026-08-14)",
+    "owner": "0xbcAD0a417b299f611f386e9ab38A049E06494C0c",
+    "token": "0x6D96f18F00B815B2109A3766E79F6A7aD7785624",
+    "merkleRoot": "0xa9edb0fdf13e54d5c7154039822f4d29766953ee3701083e990a1f4bf785a2e6",
+    "storage_slot2__brokenMerkleRootEmergencyWithdrawPossible": "0x...01 (TRUE \u2014 emergency drain ARMED)",
+    "patience_balance_tokens": "533611.273239",
+    "patience_balance_raw": "0x70ff2005992d44947000",
+    "claim_events_alltime": 0,
+    "vestingRevoked_events_alltime": 0,
+    "total_events_alltime": 0,
+    "claimed_index0": "0",
+    "revoked_index0": false,
+    "standing_erc20_approvals_from_vesting": "none (contract has no approve/safeApprove code path; allowance provably 0)"
+  },
+  "patience_token": {
+    "address": "0x6D96f18F00B815B2109A3766E79F6A7aD7785624",
+    "verified": true,
+    "name": "Patience Token",
+    "symbol": "PATIENCE",
+    "decimals": 18,
+    "totalSupply_tokens": "7777777.0",
+    "supply_is_fixed": "yes \u2014 _mint only called once in constructor; no public mint",
+    "owner_current": "0x0000000000000000000000000000000000000001 (ecrecover precompile \u2014 effectively renounced/frozen)",
+    "owner_original_deployer": "0x7daD356c8f480509d5761c208dC4ECb2518dDDA0",
+    "FeeAddress_current": "0xBb0E97108dABe7fbf743537A38Ce064d03978E75",
+    "FeeAddress_original": "0x7daD356c8f480509d5761c208dC4ECb2518dDDA0",
+    "txFee": "1 (=> 1% per transfer to FeeAddress when sender!=FeeAddress)",
+    "burnFee": "0",
+    "fee_params_mutable": "NO \u2014 updateFee/transferOwnership/recoverERC20 are onlyOwner and owner is 0x..01; empirically revert",
+    "original_owner_balance_tokens": "839322.124069"
+  },
+  "factory": {
+    "address": "0xd1EBaa101867B3df136640C843d69a4646613fED",
+    "verified": true,
+    "retains_power_over_deployed_instances": "NO (owner set to msg.sender at deploy; no stored ref/backdoor)",
+    "owner": "0x6113dD124526f1de389D4539FEa68956656f9195 (GnosisSafeProxy / multisig)",
+    "default_admin_role_holder": "0xba9e621138890A240b31c1aa11C25723B7621918 (factory deployer)",
+    "companyWallet": "0x725363e764Ea25233F29a14594F6388858d90b87 (EOA)",
+    "uniV2Router": "0x6BDED42c6DA8FBf0d2bA55B2fa120C5e0c8D7891 (UniswapV2Router02, verified)",
+    "uniV2Pair": "0xEDc8F86740DAAfED0a38f1b73F9964aa5C80901C (UniswapV2Pair, verified)",
+    "priceEstimator": "0xF5Cf29567350EBaD9854eA22f3281d508Ef1B96C (UNVERIFIED, factory deploy-fee scope only)",
+    "feesInUSD": "100000000",
+    "isWethFirst": true,
+    "total_vestings_deployed": 662
+  },
+  "arcx_sibling_evidence": {
+    "vesting": "0xbc57de8632180dff7f3b1f14010a72e50bcd31fd",
+    "token_ARCX": "0x9f44218d487bff2f81bef45202601df4bd4d1055",
+    "owner": "0xcbea912c04dfe3b4582d45474c13bf3bb665ebef",
+    "leaf_account": "0x9b378d17F539bf85dD777cc1DfbBeE62945F4BEE",
+    "deposited_tokens": "1500000",
+    "current_balance": "0 (fully swept)",
+    "sweep_method": "stopVesting (selector 0xfa9f0a80), NOT emergencyWithdraw",
+    "sweep_tx": "0x4cf10ea86b55b24ac9f0379bfc09ff5c8299bcf8aef0ac81a08d3c4088994eb3",
+    "sweep_date": "2025-07-14",
+    "sweep_args": "index=0, amount=1500000, revocable=true, merkleProof=[] (empty => root==single leaf)",
+    "claim_events": 0,
+    "vestingRevoked_events": 1
+  },
+  "empirical_simulations": {
+    "note": "eth_call from arbitrary/privileged 'from' against current chain state; no state changed",
+    "target.emergencyWithdraw()_from_RANDOM": "REVERT custom OnlyOwner()",
+    "target.emergencyWithdraw()_from_OWNER": "SUCCESS (no revert) \u2014 $1.67M drain executes against current state",
+    "target.transferOwnership(x)_from_RANDOM": "REVERT custom OnlyOwner()",
+    "target.claim(bogus proof)_from_RANDOM": "REVERT custom InvalidProof()",
+    "token.updateFee(100,0,x)_from_RANDOM": "REVERT Error('Ownable: caller is not the owner')",
+    "token.updateFee(100,0,x)_from_ORIGINAL_OWNER_0x7daD35": "REVERT Error('Ownable: caller is not the owner') \u2014 fee frozen",
+    "token.transferOwnership_from_0x7daD35": "REVERT \u2014 ownership frozen at 0x..01",
+    "token.recoverERC20_from_0x7daD35": "REVERT \u2014 frozen"
+  }
+}

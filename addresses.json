@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "target": "0x1453c790c2Ee32E9D852078428ba9065103472F2",
+    "chain": "Base",
+    "chainId": 8453,
+    "snapshot_utc": "2026-08-16",
+    "legend": {
+      "scope": "in_graph | provenance | factory_scope | off_chain | sibling_evidence",
+      "type": "eoa | contract | precompile | multisig | offchain"
+    }
+  },
+  "nodes": [
+    {
+      "address": "0x1453c790c2Ee32E9D852078428ba9065103472F2",
+      "label": "Vesting (TARGET)",
+      "scope": "in_graph", "type": "contract", "verified": true,
+      "code": "contracts/target/Vesting.flat.sol",
+      "role": "merkle-drop vault holding 533,611 PATIENCE; owner-only emergencyWithdraw (armed) + stopVesting"
+    },
+    {
+      "address": "0x6D96f18F00B815B2109A3766E79F6A7aD7785624",
+      "label": "PatienceToken (PATIENCE)",
+      "scope": "in_graph", "type": "contract", "verified": true,
+      "code": "contracts/token/PatienceToken.sol",
+      "role": "the only external contract the target calls; fixed-supply fee-on-transfer ERC-20"
+    },
+    {
+      "address": "0xbcAD0a417b299f611f386e9ab38A049E06494C0c",
+      "label": "Vesting owner",
+      "scope": "in_graph", "type": "eoa", "verified": false, "code": null,
+      "role": "SOLE authority over target; holds both drain paths + transferOwnership; no multisig/timelock"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000001",
+      "label": "PatienceToken owner (current)",
+      "scope": "in_graph", "type": "precompile", "code": null,
+      "role": "token admin effectively renounced to ecrecover precompile => fee params frozen, no mint, no recover"
+    },
+    {
+      "address": "0xBb0E97108dABe7fbf743537A38Ce064d03978E75",
+      "label": "PatienceToken FeeAddress (current)",
+      "scope": "in_graph", "type": "eoa", "code": null,
+      "role": "receives 1% of every PATIENCE transfer, including the vault's withdrawals"
+    },
+    {
+      "address": "0x7daD356c8f480509d5761c208dC4ECb2518dDDA0",
+      "label": "PatienceToken original owner/FeeAddress/deployer",
+      "scope": "in_graph", "type": "eoa", "code": null,
+      "role": "constructor tokenOwner+FeeAddress; still holds 839,322 PATIENCE; admin power now dead"
+    },
+    {
+      "address": "0x51e46fDDF884518d96EbeA18023f7B2d0A82582a",
+      "label": "PatienceToken constructor feeReceiver",
+      "scope": "in_graph", "type": "eoa", "code": null,
+      "role": "received deploy msg.value once; no ongoing role"
+    },
+    {
+      "address": "0xd1EBaa101867B3df136640C843d69a4646613fED",
+      "label": "VestingFactory",
+      "scope": "provenance", "type": "contract", "verified": true,
+      "code": "contracts/factory/",
+      "role": "deployed the target via new Vesting(); retains NO power over deployed instances; 662 vaults total"
+    },
+    {
+      "address": "0x6113dD124526f1de389D4539FEa68956656f9195",
+      "label": "VestingFactory owner",
+      "scope": "provenance", "type": "multisig", "code": null,
+      "role": "GnosisSafeProxy; controls factory fee params only"
+    },
+    {
+      "address": "0xba9e621138890A240b31c1aa11C25723B7621918",
+      "label": "VestingFactory DEFAULT_ADMIN_ROLE",
+      "scope": "provenance", "type": "eoa", "code": null,
+      "role": "factory deployer; can grant/revoke factory roles; no power over target"
+    },
+    {
+      "address": "0x725363e764Ea25233F29a14594F6388858d90b87",
+      "label": "factory companyWallet",
+      "scope": "factory_scope", "type": "eoa", "code": null,
+      "role": "deploy-fee sink; not in target value path"
+    },
+    {
+      "address": "0x6BDED42c6DA8FBf0d2bA55B2fa120C5e0c8D7891",
+      "label": "factory uniV2Router",
+      "scope": "factory_scope", "type": "contract", "verified": true, "code": null,
+      "role": "UniswapV2Router02; used only for deploy-fee pricing"
+    },
+    {
+      "address": "0xEDc8F86740DAAfED0a38f1b73F9964aa5C80901C",
+      "label": "factory uniV2Pair",
+      "scope": "factory_scope", "type": "contract", "verified": true, "code": null,
+      "role": "UniswapV2Pair; used only for deploy-fee pricing"
+    },
+    {
+      "address": "0xF5Cf29567350EBaD9854eA22f3281d508Ef1B96C",
+      "label": "factory priceEstimator",
+      "scope": "factory_scope", "type": "contract", "verified": false, "code": null,
+      "role": "UNVERIFIED (2092 bytes); deploy-fee oracle only; see UNRESOLVED.md B1"
+    },
+    {
+      "address": "0xa9edb0fdf13e54d5c7154039822f4d29766953ee3701083e990a1f4bf785a2e6",
+      "label": "merkleRoot (allocation-tree commitment)",
+      "scope": "off_chain", "type": "offchain", "code": null,
+      "role": "root on-chain; leaf table off-chain; gates claim + stopVesting revocability; see UNRESOLVED.md A1"
+    },
+    {
+      "address": "0xbc57de8632180dff7f3b1f14010a72e50bcd31fd",
+      "label": "arcx Vesting (sibling)",
+      "scope": "sibling_evidence", "type": "contract", "code": null,
+      "role": "same template; drained via stopVesting 2025-07-14; see evidence/arcx-drain.md"
+    },
+    {
+      "address": "0x9f44218d487bff2f81bef45202601df4bd4d1055",
+      "label": "ARCX token (sibling's held token)",
+      "scope": "sibling_evidence", "type": "contract", "code": null,
+      "role": "not fee-on-transfer; excluded from target graph"
+    },
+    {
+      "address": "0xcbea912c04dfe3b4582d45474c13bf3bb665ebef",
+      "label": "arcx owner",
+      "scope": "sibling_evidence", "type": "eoa", "code": null,
+      "role": "received the swept 1,500,000 ARCX"
+    }
+  ],
+  "edges": [
+    {"from": "0x1453c790c2Ee32E9D852078428ba9065103472F2", "to": "0x6D96f18F00B815B2109A3766E79F6A7aD7785624", "kind": "calls (safeTransfer, balanceOf)"},
+    {"from": "0x1453c790c2Ee32E9D852078428ba9065103472F2", "to": "0xbcAD0a417b299f611f386e9ab38A049E06494C0c", "kind": "sends value to (owner) + owned by"},
+    {"from": "0x6D96f18F00B815B2109A3766E79F6A7aD7785624", "to": "0xBb0E97108dABe7fbf743537A38Ce064d03978E75", "kind": "sends 1% fee to (FeeAddress)"},
+    {"from": "0x6D96f18F00B815B2109A3766E79F6A7aD7785624", "to": "0x0000000000000000000000000000000000000001", "kind": "owned by (frozen)"},
+    {"from": "0xbcAD0a417b299f611f386e9ab38A049E06494C0c", "to": "0x1453c790c2Ee32E9D852078428ba9065103472F2", "kind": "authority over (emergencyWithdraw/stopVesting/transferOwnership)"},
+    {"from": "0xd1EBaa101867B3df136640C843d69a4646613fED", "to": "0x1453c790c2Ee32E9D852078428ba9065103472F2", "kind": "created (no retained power)"}
+  ]
+}
